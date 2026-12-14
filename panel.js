@@ -11,6 +11,9 @@
  * すべてtextContentまたはDOM操作で処理する。
  */
 
+// OpenAIのモデル名（AI読み取りで使用）。変更はここだけ
+const OPENAI_MODEL = 'gpt-6-luna';
+
 // ===========================================
 // グローバル状態
 // ===========================================
@@ -1789,7 +1792,8 @@ function callOpenAIWatch(pageInfo, cb) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + gOpenAiKey },
     body: JSON.stringify({
-      model: 'gpt-5.4',
+      model: OPENAI_MODEL,
+      reasoning_effort: 'none',
       messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userMessageContent }],
       max_completion_tokens: 400
     })
